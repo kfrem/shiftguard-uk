@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - ShiftGuard UK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between">
+                <div class="text-2xl font-bold text-indigo-600">ShiftGuard UK</div>
+                <button onclick="signOut()" class="text-red-600">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-8">Dashboard</h1>
+        
+        <div class="grid grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <p class="text-sm text-gray-600">Total Employees</p>
+                <p class="text-3xl font-bold" id="totalEmployees">0</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <p class="text-sm text-gray-600">Zero-Hours Workers</p>
+                <p class="text-3xl font-bold" id="zeroHoursCount">0</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <p class="text-sm text-gray-600">Compliance Score</p>
+                <p class="text-3xl font-bold text-green-600">100%</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow">
+                <p class="text-sm text-gray-600">Active Alerts</p>
+                <p class="text-3xl font-bold text-red-600">0</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow mb-8">
+            <h2 class="text-xl font-bold mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-3 gap-4">
+                <button class="bg-indigo-600 text-white px-6 py-3 rounded-lg">Add Employee</button>
+                <button class="bg-green-600 text-white px-6 py-3 rounded-lg">Create Shift</button>
+                <button class="bg-purple-600 text-white px-6 py-3 rounded-lg">Export Report</button>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-bold mb-4">Your Business</h2>
+            <div id="businessInfo">
+                <p class="text-gray-600">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            const authenticated = await requireAuth();
+            if (authenticated) {
+                const business = await getBusinessProfile();
+                if (business) {
+                    document.getElementById('businessInfo').innerHTML = `
+                        <p><strong>Business:</strong> ${business.business_name}</p>
+                        <p><strong>Industry:</strong> ${business.industry}</p>
+                        <p><strong>Status:</strong> ${business.subscription_status}</p>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
